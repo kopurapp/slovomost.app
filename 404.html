@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Köpür · Slovomost</title>
+  <style>
+    @font-face { font-family: "Unbounded"; src: url("/fonts/unbounded.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #fff;
+      background: linear-gradient(135deg, var(--from), var(--via) 55%, var(--to));
+    }
+    main { max-width: 420px; padding: 32px 20px; }
+    h1 { font-family: "Unbounded", system-ui, sans-serif; font-size: 40px; margin: 0 0 8px; }
+    .app-icon { display: block; border-radius: 18px; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+    .scene img { display: block; width: 100%; max-width: 360px; height: auto; margin: 8px 0 4px; }
+    p { font-size: 18px; line-height: 1.5; opacity: .9; }
+    [hidden] { display: none !important; }
+    a.button {
+      display: block; text-align: center; padding: 16px; border-radius: 18px; margin-top: 16px;
+      background: #FFC94A; color: #2B1D00; font-weight: 700; text-decoration: none; font-size: 18px;
+    }
+    a.secondary { background: rgba(255, 255, 255, .16); color: #fff; }
+  </style>
+</head>
+<body>
+<main>
+  <img class="app-icon" src="/icon.svg" alt="" width="72" height="72">
+  <h1 id="name"></h1>
+  <picture class="scene"><source srcset="/art/common.webp" type="image/webp"><img src="/art/common.png" alt="" width="450" height="150"></picture>
+  <p id="lead">Открываем урок в приложении…</p>
+  <a class="button" id="open" href="#">Открыть в приложении</a>
+  <a class="button secondary" id="store" href="/get"></a>
+</main>
+<script>
+  // GitHub Pages serves this page for every unknown path, so it is both the lesson link page and
+  // "not found". /lesson/<id>?known=kk&target=tr  ->  <scheme>://lesson/<id>?known=kk&target=tr
+  // Both apps' sites serve these same files: the host name tells which app (?app=slovomost
+  // overrides it, for checking the page), like /get. The scheme is the flavor's linkScheme
+  // (app/build.gradle.kts).
+  const apps = {
+    kopur: { name: "Köpür", scheme: "kopur", colors: ["#0D2B45", "#0A6E86", "#14A9A2"] },
+    slovomost: { name: "Slovomost", scheme: "slovomost", colors: ["#10234F", "#1F4FB8", "#3B82F6"] },
+  };
+  const params = new URLSearchParams(location.search);
+  const asked = params.get("app");
+  const app = apps[asked] || (location.hostname.includes("slovomost") ? apps.slovomost : apps.kopur);
+
+  document.title = app.name;
+  document.getElementById("name").textContent = app.name;
+  ["--from", "--via", "--to"].forEach((name, i) => document.body.style.setProperty(name, app.colors[i]));
+  const store = document.getElementById("store");
+  store.textContent = "Скачать " + app.name;
+  if (apps[asked]) store.href = "/get?app=" + asked;
+
+  const match = location.pathname.match(/\/lesson\/([a-z0-9_]+)/);
+  const query = ["known", "target"]
+    .filter(name => /^([a-z]{2,3}|common)$/.test(params.get(name) || ""))
+    .map(name => name + "=" + params.get(name))
+    .join("&");
+  if (match) {
+    const appLink = app.scheme + "://lesson/" + match[1] + (query ? "?" + query : "");
+    document.getElementById("open").href = appLink;
+    document.getElementById("lead").textContent =
+      "Если приложение установлено, урок откроется сразу на практике. Если нет — скачай " + app.name +
+      " и продолжи с того же места.";
+    location.href = appLink;
+  } else {
+    document.getElementById("open").hidden = true;
+    document.getElementById("lead").textContent = location.pathname.startsWith("/lesson")
+      ? "Ссылка не ведёт на урок."
+      : "Такой страницы нет. · Page not found.";
+    store.textContent = app.name;
+    store.href = "/";
+  }
+</script>
+</body>
+</html>

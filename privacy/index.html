@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Köpür и Slovomost — конфиденциальность / Privacy</title>
+  <style>
+    @font-face { font-family: "Unbounded"; src: url("/fonts/unbounded.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55; background: Canvas; color: CanvasText;
+    }
+    main { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: 30px; margin: 0 0 4px; }
+    h2 { font-size: 21px; margin: 32px 0 8px; }
+    .date { opacity: .7; margin: 0 0 24px; }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px;
+      padding: 14px max(20px, calc(50% - 340px)); color: #fff;
+      background: linear-gradient(135deg, var(--from, #0D2B45), var(--via, #0A6E86));
+    }
+    .top a { color: #fff; margin: 0 0 0 16px; }
+    .top .home { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-family: "Unbounded", system-ui, sans-serif; font-weight: 700; font-size: 19px; text-decoration: none; }
+    .top .home img { border-radius: 9px; }
+    h1 { font-family: "Unbounded", system-ui, sans-serif; }
+    hr { margin: 48px 0; border: none; border-top: 1px solid rgba(127, 127, 127, .35); }
+  </style>
+</head>
+<body>
+<header class="top">
+  <a href="/" class="home"><img src="/icon.svg" alt="" width="34" height="34"><span class="app">Köpür · Slovomost</span></a>
+  <nav><a href="#ru">Русский</a><a href="#en">English</a></nav>
+</header>
+<main>
+
+  <section id="ru" lang="ru">
+    <h1>Политика конфиденциальности</h1>
+    <p class="date"><span class="app-ru">Приложения Köpür и Slovomost</span> · 8 декабря 2026</p>
+
+    <p><span class="app-about-ru">Köpür (тюркские языки) и Slovomost (славянские языки) учат</span> понимать родственный язык.
+      Уроки работают без сети. Интернет приложению нужен для одного: отправить разработчику сообщение,
+      которое вы сами написали, или отчёт о сбое, который вы сами решили отправить. Аккаунтов, рекламы
+      и аналитики нет.</p>
+
+    <h2>Что хранится</h2>
+    <p>Только на вашем телефоне: выбранные языки, пройденные уроки, карточки для повторения,
+      серия дней, очки и настройки. Эти данные никуда не отправляются приложением.</p>
+    <p>Если в Android включено резервное копирование, система может сохранить прогресс в вашем
+      аккаунте Google и перенести его на новый телефон. Это делает Android по вашим настройкам;
+      приложение передаёт в копию только прогресс.</p>
+
+    <h2>Сообщения разработчику</h2>
+    <p>Когда вы нажимаете «Отправить» в «Сообщить об ошибке» или «Написать нам», приложение передаёт по
+      защищённому соединению (HTTPS): ваш текст; выделенный фрагмент, если он есть; контакт для ответа,
+      если вы его указали; экран и ваши языки; версию приложения, модель телефона, версию Android и язык
+      интерфейса; сведения о прошлых неудачных попытках отправить это сообщение (тип ошибки и время).
+      Сервер отмечает страну, из которой пришёл запрос. IP-адрес не сохраняется: двое суток хранится
+      только его необратимый отпечаток для защиты от спама.</p>
+    <p>Если из вашей сети сервер недоступен, приложение отправляет то же сообщение через запасной адрес
+      в сервисе Google Apps Script (Google LLC): там скрипт разработчика сразу пересылает его на сервер,
+      ничего не сохраняя. Страна в этом случае не отмечается.</p>
+    <p>Если отправить не получилось, сообщение ждёт на телефоне и уходит при следующей возможности;
+      его также можно отправить письмом из вашей почтовой программы.</p>
+    <p>Если приложение закрылось из-за ошибки, при следующем запуске оно спросит, отправить ли отчёт о
+      сбое. В отчёте — техническое описание ошибки (какие части программы работали в момент сбоя),
+      версия приложения и экран, на котором вы были. Перед отправкой отчёт видно в форме, к нему можно
+      добавить свои слова; уходит он так же, как сообщение, и только после нажатия «Отправить». Если
+      отказаться, сведения о сбое удаляются с телефона.</p>
+    <p>Сообщения и письма на <span class="mail">support@kopur.app</span> хранятся в базе данных у
+      Cloudflare, Inc. (сервис, на котором работает сервер) не дольше года и затем удаляются.
+      Разработчик получает уведомление о сообщении в Telegram, а письма — ещё и в свой почтовый ящик
+      Gmail (Google). Сообщения используются только для ответа и исправления ошибок; они не продаются
+      и не передаются никому, кроме перечисленных сервисов, через которые проходят.</p>
+
+    <h2>Озвучка</h2>
+    <p>Слова произносит синтезатор речи, установленный на телефоне. Приложение передаёт ему только
+      текст слова или фразы. Как синтезатор обрабатывает текст, определяют его разработчик и ваши
+      настройки Android.</p>
+
+    <h2>Дети</h2>
+    <p>Приложения ничего не отправляют сами. Сообщение разработчику или отчёт о сбое уходит, только
+      когда человек сам нажал «Отправить»; указывать контакт не обязательно.</p>
+
+    <h2>Как удалить данные</h2>
+    <p>«Настройки → Сбросить прогресс» удаляет прогресс во всех языках. Удаление приложения стирает
+      все его данные с телефона, в том числе неотправленные сообщения. Резервную копию Android можно
+      удалить в настройках аккаунта Google. Чтобы удалить отправленное сообщение раньше чем через год,
+      напишите на <span class="mail">support@kopur.app</span> примерную дату и начало текста.</p>
+
+    <h2>Изменения и связь</h2>
+    <p>Если политика изменится, новая версия появится на этой странице с новой датой. Вопросы можно
+      задать через «Настройки → Написать нам» или по адресу <span class="mail">support@kopur.app</span>.</p>
+  </section>
+
+  <hr>
+
+  <section id="en" lang="en">
+    <h1>Privacy policy</h1>
+    <p class="date"><span class="app-en">Köpür and Slovomost apps</span> · December 8, 2026</p>
+
+    <p><span class="app-about-en">Köpür (Turkic languages) and Slovomost (Slavic languages) teach</span> you to understand a related
+      language. Lessons work offline. The app uses the internet for one thing only: sending the developer
+      a message you wrote, or a crash report you chose to send. There are no accounts, ads or analytics.</p>
+
+    <h2>What is stored</h2>
+    <p>Only on your phone: the languages you chose, completed lessons, review cards, your streak,
+      points and settings. The app sends none of it anywhere.</p>
+    <p>If Android backup is on, the system may keep your progress in your Google account and move
+      it to a new phone. Android does this according to your settings; the app includes only the
+      progress in the backup.</p>
+
+    <h2>Messages to the developer</h2>
+    <p>When you tap "Send" in "Report a mistake" or "Write to us", the app sends over an encrypted
+      connection (HTTPS): your text; the selected fragment, if any; a contact for a reply, if you gave
+      one; the screen and your languages; the app version, phone model, Android version and interface
+      language; and details of earlier failed attempts to send this message (error type and time).
+      The server records the country the request came from. The IP address is not stored: only an
+      irreversible fingerprint of it is kept for two days to fight spam.</p>
+    <p>If the server cannot be reached from your network, the app sends the same message through a
+      second address on Google Apps Script (Google LLC), where the developer's script passes it straight
+      on to the server without keeping it. The country is not recorded then.</p>
+    <p>If sending fails, the message waits on the phone and goes out at the next chance; you can also
+      send it by e-mail from your mail app.</p>
+    <p>If the app closed because of an error, the next time it starts it asks whether to send a crash
+      report. The report holds a technical description of the error (which parts of the program were
+      running when it happened), the app version and the screen you were on. You see it in the form
+      before sending and may add your own words; it goes out like a message, and only when you tap
+      "Send". If you decline, the details of the crash are deleted from the phone.</p>
+    <p>Messages and e-mails to <span class="mail">support@kopur.app</span> are kept in a database at
+      Cloudflare, Inc. (the service the server runs on) for at most one year and then deleted. The
+      developer is notified of each message in Telegram and also receives e-mails in a Gmail (Google)
+      mailbox. Messages are used only to reply and to fix mistakes; they are not sold and not passed
+      to anyone except the services listed here that they go through.</p>
+
+    <h2>Speech</h2>
+    <p>Words are spoken by the text-to-speech engine installed on your phone. The app passes it only
+      the text of the word or phrase. How the engine handles text is up to its developer and your
+      Android settings.</p>
+
+    <h2>Children</h2>
+    <p>The apps send nothing on their own. A message or a crash report goes to the developer only when
+      someone tapped "Send"; a contact is optional.</p>
+
+    <h2>Deleting your data</h2>
+    <p>"Settings → Reset progress" deletes progress in all languages. Uninstalling the app erases all
+      its data from the phone, unsent messages included. The Android backup can be deleted in your
+      Google account settings. To have a message you sent deleted before the year is over, write to
+      <span class="mail">support@kopur.app</span> with its approximate date and first words.</p>
+
+    <h2>Changes and contact</h2>
+    <p>If this policy changes, the new version will appear on this page with a new date. Questions:
+      "Settings → Write to us" in the app, or <span class="mail">support@kopur.app</span>.</p>
+  </section>
+</main>
+<script>
+  // Both apps' sites serve these same files: each site speaks of its own app (?app=slovomost
+  // overrides the host name, for checking the page). Without JavaScript both apps are named.
+  const asked = new URLSearchParams(location.search).get("app");
+  const slovomost = asked ? asked === "slovomost" : location.hostname.includes("slovomost");
+  const name = slovomost ? "Slovomost" : "Köpür";
+  const texts = {
+    "app": name,
+    "app-ru": "Приложение " + name,
+    "app-en": name + " app",
+    "app-about-ru": slovomost ? "Slovomost (славянские языки) учит" : "Köpür (тюркские языки) учит",
+    "app-about-en": slovomost ? "Slovomost (Slavic languages) teaches" : "Köpür (Turkic languages) teaches",
+    "mail": "support@" + (slovomost ? "slovomost.app" : "kopur.app"),
+  };
+  Object.entries(texts).forEach(([cls, text]) => document.querySelectorAll("." + cls).forEach(el => { el.textContent = text; }));
+  document.title = name + " — конфиденциальность / Privacy";
+  const colors = slovomost ? ["#10234F", "#1F4FB8"] : ["#0D2B45", "#0A6E86"];
+  ["--from", "--via"].forEach((name, i) => document.body.style.setProperty(name, colors[i]));
+</script>
+</body>
+</html>

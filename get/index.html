@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Köpür · Slovomost</title>
+  <style>
+    @font-face { font-family: "Unbounded"; src: url("/fonts/unbounded.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    :root { color-scheme: light dark; --from: #0D2B45; --via: #0A6E86; --to: #14A9A2; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #fff;
+      background: linear-gradient(135deg, var(--from), var(--via) 55%, color-mix(in srgb, var(--from) 45%, var(--to)));
+    }
+    main { max-width: 420px; padding: 32px 20px; }
+    h1 { font-family: "Unbounded", system-ui, sans-serif; font-size: 40px; margin: 0 0 8px; }
+    .app-icon { display: block; border-radius: 18px; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+    .scene img { display: block; width: 100%; max-width: 360px; height: auto; margin: 8px 0 4px; }
+    p { font-size: 18px; line-height: 1.5; opacity: .9; margin: 0 0 8px; }
+    [hidden] { display: none !important; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; }
+    .links a { color: #fff; }
+    a.button {
+      display: block; text-align: center; padding: 16px; border-radius: 18px; margin-top: 16px;
+      background: #FFC94A; color: #2B1D00; font-weight: 700; text-decoration: none; font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+<main>
+  <img class="app-icon" src="/icon.svg" alt="" width="72" height="72">
+  <h1 id="name">Köpür · Slovomost</h1>
+  <p id="tagline" lang="ru"></p>
+  <p id="tagline-en" lang="en"></p>
+  <div id="status">
+    <p>Приложение готовится к публикации. Примеры слов и фраз уже доступны на сайте.</p>
+    <p lang="en">The app is preparing for release. Explore sample words and phrases on the website.</p>
+  </div>
+  <picture class="scene"><source srcset="/art/common.webp" type="image/webp"><img src="/art/common.png" alt="" width="450" height="150"></picture>
+  <a class="button" id="play" hidden>Google Play</a>
+  <a class="button" id="app-store" hidden>App Store</a>
+  <div class="links">
+    <a href="/ru/">Сравнить языки</a>
+    <a href="/" lang="en">Compare languages</a>
+    <a href="/support/">Поддержка / <span lang="en">Support</span></a>
+  </div>
+</main>
+<script>
+  // Shared links use /get. Only send a visitor to a store once that listing is public.
+  // The host chooses the app; ?app=slovomost is available for previewing this shared page.
+  const apps = {
+    kopur: {
+      name: "Köpür",
+      tagline: "Мост между тюркскими языками",
+      taglineEn: "A bridge between Turkic languages",
+      play: "",
+      appStore: "",
+      colors: ["#0D2B45", "#0A6E86", "#14A9A2"],
+    },
+    slovomost: {
+      name: "Slovomost",
+      tagline: "Славянские языки ближе, чем кажется",
+      taglineEn: "Slavic languages are closer than you think",
+      play: "",
+      appStore: "",
+      colors: ["#10234F", "#1F4FB8", "#3B82F6"],
+    },
+  };
+  const asked = new URLSearchParams(location.search).get("app");
+  const defaultApp = location.hostname.includes("slovomost") ? "slovomost" : "kopur";
+  const app = apps[Object.hasOwn(apps, asked) ? asked : defaultApp];
+
+  document.title = app.name;
+  document.getElementById("name").textContent = app.name;
+  document.getElementById("tagline").textContent = app.tagline;
+  document.getElementById("tagline-en").textContent = app.taglineEn;
+  document.getElementById("status").hidden = Boolean(app.play || app.appStore);
+  ["--from", "--via", "--to"].forEach((name, i) => document.body.style.setProperty(name, app.colors[i]));
+  [["play", app.play], ["app-store", app.appStore]].forEach(([id, url]) => {
+    const link = document.getElementById(id);
+    if (url) {
+      link.href = url;
+      link.hidden = false;
+    }
+  });
+
+  const agent = navigator.userAgent;
+  const android = /Android/i.test(agent);
+  // iPadOS reports itself as a Mac with a touch screen.
+  const ios = /iPhone|iPad|iPod/i.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
+  if (android && app.play) location.replace(app.play);
+  else if (ios && app.appStore) location.replace(app.appStore);
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поддержка / Support</title>
+  <style>
+    @font-face { font-family: "Unbounded"; src: url("/fonts/unbounded.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55; background: Canvas; color: CanvasText;
+    }
+    main { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: 30px; margin: 0 0 16px; }
+    h2 { font-size: 21px; margin: 32px 0 8px; }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px;
+      padding: 14px max(20px, calc(50% - 340px)); color: #fff;
+      background: linear-gradient(135deg, var(--from, #0D2B45), var(--via, #0A6E86));
+    }
+    .top a { color: #fff; margin: 0 0 0 16px; }
+    .top .home { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-family: "Unbounded", system-ui, sans-serif; font-weight: 700; font-size: 19px; text-decoration: none; }
+    .top .home img { border-radius: 9px; }
+    h1 { font-family: "Unbounded", system-ui, sans-serif; }
+    hr { margin: 48px 0; border: none; border-top: 1px solid rgba(127, 127, 127, .35); }
+  </style>
+</head>
+<body>
+<header class="top">
+  <a href="/" class="home"><img src="/icon.svg" alt="" width="34" height="34"><span id="home">Köpür · Slovomost</span></a>
+  <nav><a href="#ru">Русский</a><a href="#en">English</a></nav>
+</header>
+<main>
+
+  <section id="ru" lang="ru">
+    <h1>Поддержка</h1>
+    <p>Пишите на любом языке, на котором вам удобно.</p>
+
+    <h2>Из приложения</h2>
+    <p>Выделите текст с ошибкой и выберите «Сообщить об ошибке» рядом с «Копировать». Для любого другого
+      вопроса откройте «Настройки → Написать нам». Вместе с сообщением отправятся экран, ваши языки и
+      версия приложения: так мы быстрее найдём, о чём речь. Если связи нет, сообщение подождёт на
+      телефоне и уйдёт само, а ещё его можно отправить письмом.</p>
+
+    <h2>Письмом</h2>
+    <p><a class="mail" href="mailto:support@kopur.app">support@kopur.app</a>. Чтобы нам было проще помочь, укажите
+      ваш родной язык и язык, который изучаете.</p>
+
+    <h2>Данные</h2>
+    <p>Что приложение хранит и как удалить сообщение, которое вы нам отправили, — в
+      <a href="/privacy/">политике конфиденциальности</a>.</p>
+  </section>
+
+  <hr>
+
+  <section id="en" lang="en">
+    <h1>Support</h1>
+    <p>Write in any language you are comfortable with.</p>
+
+    <h2>In the app</h2>
+    <p>Select the text with a mistake and choose "Report a mistake" next to "Copy". For anything else,
+      open "Settings → Write to us". The screen, your languages and the app version go along with the
+      message, so we can find what you mean faster. Without a connection the message waits on the phone
+      and goes out by itself; you can also send it by e-mail.</p>
+
+    <h2>By e-mail</h2>
+    <p><a class="mail" href="mailto:support@kopur.app">support@kopur.app</a>. To help us help you, mention
+      your native language and the language you are learning.</p>
+
+    <h2>Your data</h2>
+    <p>What the app stores and how to delete a message you sent us: see the <a href="/privacy/">privacy policy</a>.</p>
+  </section>
+</main>
+<script>
+  // Both apps' sites serve these same files: the address follows the site.
+  const asked = new URLSearchParams(location.search).get("app");
+  const slovomost = asked ? asked === "slovomost" : location.hostname.includes("slovomost");
+  const name = slovomost ? "Slovomost" : "Köpür";
+  const mail = "support@" + (slovomost ? "slovomost.app" : "kopur.app");
+  document.querySelectorAll("a.mail").forEach(link => { link.textContent = mail; link.href = "mailto:" + mail; });
+  document.getElementById("home").textContent = name;
+  const colors = slovomost ? ["#10234F", "#1F4FB8"] : ["#0D2B45", "#0A6E86"];
+  ["--from", "--via"].forEach((name, i) => document.body.style.setProperty(name, colors[i]));
+  document.title = name + " — поддержка / Support";
+</script>
+</body>
+</html>
