@@ -1,0 +1,18 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.kopur",
+      "sha256_cert_fingerprints": ["11:23:8B:4F:9A:3B:E6:1C:F6:F1:65:B6:60:95:88:DA:9A:4D:F1:47:03:27:CC:98:B3:C4:41:9E:46:FA:89:54"]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.slovomost",
+      "sha256_cert_fingerprints": ["95:2A:E2:9E:DB:2D:B3:B5:39:8A:7C:6B:95:8C:89:41:52:D8:47:4E:3B:D8:3E:36:DD:5D:51:58:2B:B5:23:6C"]
+    }
+  }
+]
